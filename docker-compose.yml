@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  ubuntu-vnc-chrome:
+    build: .
+    container_name: ubuntu-vnc-chrome
+    ports:
+      - "5901:5901"   # VNC port
+      - "6901:6901"   # noVNC port
+      - "9223:9222"   # Chrome remote debugging port
+    environment:
+      - VNC_RESOLUTION=1280x720
+      - VNC_COL_DEPTH=24
+      - VNC_PW=password1234
+    shm_size: '2gb'  # Increase shared memory for Chrome
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
